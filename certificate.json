@@ -1,0 +1,95 @@
+{
+  "name": "Sibila® certificate",
+  "status": "Four seasons",
+  "status_note": "Hours with all their files. Attackers A3 and A4 were tested in December only.",
+  "input": "Position of GOES-19 lightning flashes, cells of 0.0625°",
+  "period": "13 days in each of four seasons of 2026",
+  "bits_per_flash": 5.3,
+  "flashes_quietest_hour": 3488,
+  "bits_per_hour": 18600,
+  "bits_needed": 576,
+  "margin_percent": 97,
+  "attackers": [
+    {
+      "id": "A0",
+      "text": "Knows only where lightning fell on the training days.",
+      "average_bits": 18.81
+    },
+    {
+      "id": "A1",
+      "text": "Also has every earlier flash seen by the same satellite.",
+      "average_bits": 10.99
+    },
+    {
+      "id": "A2",
+      "text": "Also has the time of day, the last hour and the same hour of the day before.",
+      "average_bits": 10.99
+    },
+    {
+      "id": "A3",
+      "text": "Also has what the other satellite saw in the last 10 and 60 minutes. Tested where both satellites see: it helps by 0.01 bits.",
+      "average_bits": null
+    },
+    {
+      "id": "A4",
+      "text": "Also has an operational lightning forecast. Tested in north-western South America: no gain.",
+      "average_bits": null
+    }
+  ],
+  "hit_percent": 1.6,
+  "hit_percent_limit": 2.5,
+  "seasons": [
+    {
+      "season": "27 February to 11 March",
+      "goes": {
+        "h": 5.35,
+        "flashes": 3488,
+        "bits": 18600
+      },
+      "meteosat": {
+        "h": 5.89,
+        "flashes": 6039,
+        "bits": 35500
+      }
+    },
+    {
+      "season": "27 May to 8 June",
+      "goes": {
+        "h": 5.62,
+        "flashes": 3971,
+        "bits": 22300
+      },
+      "meteosat": {
+        "h": 6.43,
+        "flashes": 6755,
+        "bits": 43400
+      }
+    },
+    {
+      "season": "27 August to 8 September",
+      "goes": {
+        "h": 6.13,
+        "flashes": 9345,
+        "bits": 57200
+      },
+      "meteosat": {
+        "h": 6.69,
+        "flashes": 7652,
+        "bits": 51100
+      }
+    },
+    {
+      "season": "27 November to 9 December",
+      "goes": {
+        "h": 5.31,
+        "flashes": 4334,
+        "bits": 22900
+      },
+      "meteosat": {
+        "h": 5.75,
+        "flashes": 10692,
+        "bits": 61400
+      }
+    }
+  ]
+}

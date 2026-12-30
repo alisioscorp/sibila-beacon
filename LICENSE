@@ -1,0 +1,103 @@
+Alisios Open Non-Commercial License (AONCL) v1.0
+=================================================
+Copyright (C) 2026 Alisios Corporation
+https://alisioscorporation.com
+
+Project Lead  : Ángel G. Muñoz — angel.g.munoz@alisioscorporation.com
+Repository    : https://github.com/alisioscorp/sibila-beacon
+Scope         : every file of the repository except example/, recipe.json,
+                scripts/beacon_check_open.py, scripts/beacon_recheck.py,
+                scripts/beacon_recheck_hash.c, scripts/beacon_open_li.py and
+                scripts/eumetsat_li.py, which are under the Apache License,
+                Version 2.0 (file LICENSE-APACHE)
+
+This software is developed by Alisios Corporation as part of the Sibila®
+Monitoring and Prediction Systems programme and accompanies Muñoz (2026),
+"Certifying the unpredictable component of geophysical observations as
+public randomness".
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREAMBLE
+
+Alisios Corporation develops the Sibila® Beacon as a contribution to
+public randomness that anybody can check. This software is made freely
+available for non-commercial research, education, and public-sector use.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. GRANT OF RIGHTS — NON-COMMERCIAL USE
+
+Permission is hereby granted, free of charge, to any person or organisation
+obtaining a copy of this software and associated documentation files (the
+"Software"), to use, copy, modify, merge, publish, and distribute the Software
+for NON-COMMERCIAL purposes only, subject to the conditions below.
+
+"Non-commercial" means not primarily intended for or directed toward commercial
+advantage or monetary compensation. This includes, without limitation:
+  — Academic and scientific research
+  — Education and training
+  — Public-sector and governmental applications
+  — Humanitarian and development aid
+  — Non-profit climate services
+
+2. COMMERCIAL USE — AUTHORISATION REQUIRED
+
+Any commercial use of the Software requires prior written authorisation from
+Alisios Corporation. Commercial use includes, without limitation:
+  — Use within a commercial product or service
+  — Use by a for-profit entity for internal business operations
+  — Use in any activity intended to generate revenue or commercial advantage
+  — Incorporation into proprietary software distributed to customers
+
+To request a commercial licence, contact:
+  Ángel G. Muñoz — angel.g.munoz@alisioscorporation.com
+  Alisios Corporation — https://alisioscorporation.com
+
+Unauthorised commercial use constitutes a breach of this licence and will be
+subject to legal action under applicable intellectual property and contract law.
+
+3. ATTRIBUTION — MANDATORY IN ALL CASES
+
+The following attribution must be preserved in all copies, substantial
+portions, modifications, forks, or derivative works of the Software, whether
+distributed in source or binary form:
+
+  "Sibila® Beacon — Copyright (C) 2026 Alisios Corporation
+   (https://alisioscorporation.com). Developed as part of the Sibila®
+   Monitoring and Prediction Systems programme."
+
+This attribution requirement cannot be waived, overridden, or removed in any
+modification or derivative work. Failure to preserve this attribution
+constitutes a breach of this licence.
+
+4. MODIFICATIONS AND DERIVATIVE WORKS
+
+You may modify the Software and distribute modified versions under the
+following conditions:
+  a) All modifications must be clearly marked as such.
+  b) The original copyright notice and attribution (Section 3) must be
+     retained in all modified files and distributions.
+  c) Modified versions may not be represented as the original Software.
+  d) Modified versions distributed for commercial purposes require the
+     authorisation described in Section 2.
+
+5. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL
+ALISIOS CORPORATION OR ITS CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE,
+ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+6. GOVERNING LAW
+
+This licence shall be governed by and construed in accordance with the laws
+of Spain. Any disputes arising under this licence shall be subject to the
+exclusive jurisdiction of the courts of Granada, Spain.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+END OF LICENSE

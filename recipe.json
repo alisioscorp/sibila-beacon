@@ -1,0 +1,12 @@
+{
+  "name": "Sibila Beacon Open v1, private shadow run",
+  "window_minutes": 60,
+  "notice_lead_minutes": 60,
+  "bitcoin_confirmations": 6,
+  "stations": {"rule": "one station per country with a report in the last 3 h; within a country, lowest SHA3-512 of window and station id", "max_report_age_hours": 3},
+  "timestamp_authorities": ["http://timestamp.digicert.com", "http://timestamp.sectigo.com"],
+  "goes": {"bucket": "noaa-goes19", "product": "GLM-L2-LCFA", "deadline_seconds": 120, "files_expected": 180, "last_files": 30, "last_files_needed": 15},
+  "meteosat": {"collection": "EO:EUM:DAT:0691", "deadline_seconds": 240, "wait_seconds": 3600},
+  "slow_hash": {"function": "SHA-256", "log2_steps": 36, "segments": 1024},
+  "output": "SHA3-512"
+}

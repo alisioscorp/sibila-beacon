@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+data/
+tools/
+chain.json
+*.sk
+.DS_Store
+scripts/beacon_slowhash
+scripts/beacon_recheck_hash
