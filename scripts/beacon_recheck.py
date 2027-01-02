@@ -1,4 +1,4 @@
-#!/usr/bin/env python3 python3
+#!/usr/bin/env python3
 """
 Sibila® Beacon Open v1 - independent recomputation of one pulse on a second machine.
 
@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LABEL = "SIBILA-BEACON-OPEN-V1-SHADOW"
+LABELS = ("SIBILA-BEACON-OPEN-V1", "SIBILA-BEACON-OPEN-V1-SHADOW")     # the public series, and the private trial of 29 December 2026
 CAS = [c for c in ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/opt/homebrew/etc/ca-certificates/cert.pem", "/opt/homebrew/etc/openssl@3/cert.pem", "/etc/ssl/cert.pem") if Path(c).exists()]
 SSL = [o for o in ("/opt/homebrew/opt/openssl@3/bin/openssl", "/usr/local/opt/openssl@3/bin/openssl", shutil.which("openssl")) if o and Path(o).exists()]     # they differ: one may lack a root or an option
 UTC = dt.timezone.utc
@@ -78,7 +78,7 @@ def amazon(t0, t1):
 def main():
     d, w = Path(sys.argv[1]), sys.argv[2]; t_begin = time.time(); J = lambda k: json.loads((d / f"{k}_{w}.json").read_bytes()); P, I = J("pulses"), J("inputs"); N = J("notices")["body"]; b, p = I["body"], P["body"]; R = {}
     rb = (d / "recipe.json").read_bytes(); rec = json.loads(rb); t0 = dt.datetime.strptime(w, "%Y%m%dT%H%MZ").replace(tzinfo=UTC); t1 = t0 + dt.timedelta(minutes=rec["window_minutes"])
-    R["recipe"] = h3(rb) == b["recipe_sha3"] == N["recipe_sha3"]; np = d / f"notices_{w}.json"; R["notice"] = h3(np.read_bytes()) == b["notice_sha3"] and when(N["window_start"]) == t0 and {b["label"], p["label"], N["label"]} == {LABEL} and b["window"] == p["window"] == w
+    LABEL = rec.get("label", LABELS[1]); R["label"] = LABEL in LABELS; R["recipe"] = h3(rb) == b["recipe_sha3"] == N["recipe_sha3"]; np = d / f"notices_{w}.json"; R["notice"] = h3(np.read_bytes()) == b["notice_sha3"] and when(N["window_start"]) == t0 and {b["label"], p["label"], N["label"]} == {LABEL} and b["window"] == p["window"] == w
     good = []
     for f in sorted(d.glob(f"notices_{w}.*.tsr")):
         ok = any(subprocess.run([o, "ts", "-verify", "-data", np, "-in", f, "-CAfile", c], capture_output=True).returncode == 0 for o in SSL for c in CAS); m = None
@@ -89,7 +89,7 @@ def main():
         c = get("https://storage.googleapis.com/gcp-public-data-goes-19/" + k); L.append(f"{k.rsplit('/', 1)[-1]}|{A[k][0]}|{h3(c)}")
         if hashlib.md5(c).hexdigest() != A[k][1]: R["google_equals_amazon"] = False
     R.setdefault("google_equals_amazon", True); R["goes_files"] = L == b["goes"]; ih = h3(enc(b)); R["input_hash"] = ih == I["input_hash"] == p["input_hash"]
-    C = HERE / "chain.json"; ch = json.loads(C.read_text()) if C.exists() else {}; pw, prev = b["previous"]; genesis = h3(f"{LABEL}|genesis|Alisios Corporation|2026-12-29".encode())
+    C = HERE / ("chain.json" if LABEL == LABELS[1] else "chain_open_v1.json"); ch = json.loads(C.read_text()) if C.exists() else {}; pw, prev = b["previous"]; genesis = h3(rec.get("genesis", f"{LABELS[1]}|genesis|Alisios Corporation|2026-12-29").encode())
     R["link"] = prev == genesis if pw is None else (ch[pw] == prev if pw in ch else None)
     lines = (d / f"slow_{w}.txt").read_text().split(); s = rec["slow_hash"]; t = time.time(); r = subprocess.run([HERE / "beacon_recheck_hash", "verify", d / f"slow_{w}.txt", str(s["log2_steps"]), str(s["segments"]), str(min(os.cpu_count() or 1, 64))], capture_output=True, text=True).stdout.strip()
     R["slow_hash"] = r == "OK" and lines[0] == hashlib.sha256(f"{LABEL}|slow|{ih}".encode()).hexdigest() and lines[-1] == p["slow_end"]; sm = (time.time() - t) / 60; R["checkpoints"] = h3((d / f"slow_{w}.txt").read_bytes()) == p["checkpoints_sha3"]

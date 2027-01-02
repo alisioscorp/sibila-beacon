@@ -1,5 +1,7 @@
 {
-  "name": "Sibila Beacon Open v1, private shadow run",
+  "name": "Sibila® Beacon Open v1",
+  "label": "SIBILA-BEACON-OPEN-V1",
+  "genesis": "SIBILA-BEACON-OPEN-V1|genesis|Alisios Corporation|2027-01-02",
   "window_minutes": 60,
   "notice_lead_minutes": 60,
   "bitcoin_confirmations": 6,

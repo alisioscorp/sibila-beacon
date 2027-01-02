@@ -16,7 +16,7 @@ A window has no pulse (a signed "void" record stays for ever) if no time stamp i
 product is missing or late, or if fewer than 15 of the last 30 GOES files are there. A failed download is only a delay: it is tried again.
 Data: data/open/{notices,early,inputs,slow,pulses,void}/, never overwritten. To check a published pulse use beacon_check_open.py instead.
 The signing key is made at the first run in the folder named in BEACON_KEYS (default ~/.beacon_keys) and must never be published.
-The label says SHADOW because it belongs to the private trial that began on 29 December 2026; the public chain will have its own label and key.
+The label and the first value of the chain are in recipe.json. A beacon run by somebody else needs its own.
 Needs: liboqs with its Python package, OpenSSL 3, eumdac with an EUMETSAT account, and scripts/beacon_slowhash (see README).
 """
 from __future__ import annotations
@@ -32,8 +32,7 @@ ROOT = bc.DATA / "open"
 SLOW = HERE / "beacon_slowhash"
 LI = HERE / "beacon_open_li.py"
 KEYS = Path(os.environ.get("BEACON_KEYS", Path.home() / ".beacon_keys"))
-DOMAIN = "SIBILA-BEACON-OPEN-V1-SHADOW"
-GENESIS = bc.sha3(f"{DOMAIN}|genesis|Alisios Corporation|2026-12-29".encode())
+DOMAIN, GENESIS = (lambda r: (r["label"], bc.sha3(r["genesis"].encode())))(json.loads(RECIPE.read_bytes()))      # label and first value of the chain are in the published rules
 STATIONS = "https://aviationweather.gov/data/cache/stations.cache.json.gz"
 OPENSSL = next((p for p in ("/opt/homebrew/opt/openssl@3/bin/openssl", shutil.which("openssl") or "") if p and Path(p).exists()), "openssl")
 ROOTS = [p for p in ("/opt/homebrew/etc/ca-certificates/cert.pem", "/opt/homebrew/etc/openssl@3/cert.pem", "/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt") if Path(p).exists()]
@@ -208,7 +207,7 @@ def pulse():
     ROOT.mkdir(parents=True, exist_ok=True); lock = open(ROOT / "pulse.lock", "w")
     try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: return bc.log("previous run still working; its windows follow next hour")
-    rec, _ = recipe(); W = timedelta(minutes=rec["window_minutes"]); names = lambda k: {p.stem[len(k) + 1:] for p in (ROOT / k).glob(f"{k}_*.json")}; todo = sorted(names("notices") - names("inputs") - names("void"))
+    rec, _ = recipe(); W = timedelta(minutes=rec["window_minutes"]); stuck = False; names = lambda k: {p.stem[len(k) + 1:] for p in (ROOT / k).glob(f"{k}_*.json")}; todo = sorted(names("notices") - names("inputs") - names("void"))
     for w in todo:                                                                      # list the files soon after the window, to see later changes
         t1 = unwid(w) + W; age = (now() - t1).total_seconds()
         if 240 <= age < 3000 and not fp("early", w).exists():
@@ -217,7 +216,7 @@ def pulse():
     for w in todo:
         if (now() - unwid(w) - W).total_seconds() < max(rec["meteosat"]["deadline_seconds"], rec["meteosat"]["wait_seconds"]): break
         try: collect(w)
-        except Exception as e: bc.log(f"{w} waits, tried again next hour: {type(e).__name__}: {e}"); break                      # keep the order of the chain
+        except Exception as e: bc.log(f"{w} waits, tried again next hour: {type(e).__name__}: {e}"); stuck = (now() - unwid(w) - W).total_seconds() > 5 * 3600; break   # keep the order of the chain
     run = []; s = rec["slow_hash"]; most = 3
     for w in sorted(names("inputs") - names("pulses"))[:most]:
         p = fp("slow", w, "txt")
@@ -228,7 +227,8 @@ def pulse():
         h.wait()
         try: finish(w, rec, time.time() - t)
         except Exception as e: bad += 1; bc.log(f"{w}: {type(e).__name__}: {e}")
-    if bad: sys.exit(1)
+    if stuck: bc.log("a window has waited more than 5 hours for its inputs: look at the messages above")
+    if bad or stuck: sys.exit(1)
 
 
 # ------------------------------------------------------------------------------------------------ verification, report, preflight

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3 python3
+#!/usr/bin/env python3
 """
 Sibila® Beacon Open v1 - checks one pulse from its public record.
 
@@ -10,11 +10,11 @@ slow hash. It takes nothing on trust from the beacon: the lightning files come f
 Amazon's.
 
 Usage:  python3 beacon_check_open.py WINDOW [--full] [--folder DIR] [--site URL]
-  WINDOW        start of the window, UTC, for example 20261230T1200Z
+  WINDOW        start of the window, UTC, for example 20270110T1200Z
   --full        recomputes all 1,024 parts of the slow hash (several minutes on all cores); without it, 4 parts chosen at random
   --folder DIR  reads the record from files in DIR instead of the site
   --why         shows how each openssl program and root list of this computer judged the time stamps
-  --site URL    default https://beacon.alisioscorporation.com; the site is not open to the public yet
+  --site URL    default https://beacon.alisioscorporation.com
 Prints PASS, FAIL or SKIP for each check. Exit code 0 only if nothing failed.
 Meteosat files may not be redistributed: with a free EUMETSAT account the listed products can be downloaded and hashed (SHA3-512 of the BODY file).
 """
@@ -134,7 +134,7 @@ def main():
     say("lightning files of GOES-19: names, upload times and contents", L == b["goes"] and same, f"{len(L)} files")
     say("lightning products of Meteosat", None, f"{len(b['meteosat'])} listed; they need an EUMETSAT account")
     ih = h3(enc(b)); say("hash of all inputs", ih == I["input_hash"] == p["input_hash"]); pw, prev = b["previous"]
-    if pw is None: say("link to the previous window", None, "first window of the chain")
+    if pw is None: say("first window of the chain, linked to the text in the rules", h3(cfg["genesis"].encode()) == prev if "genesis" in cfg else None)
     elif fold: say("link to the previous window", None, "not checked with --folder")
     else: say("link to the previous window", h3(enc(json.loads(get(f"{site}/api/v1/open/inputs/{pw}", ck))["body"])) == prev, pw)
     s = cfg["slow_hash"]; n = s["segments"]; step = (1 << s["log2_steps"]) // n; lines = sraw.decode().split()

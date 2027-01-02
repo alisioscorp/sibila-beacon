@@ -2,11 +2,11 @@
 
 A public randomness beacon built on observations of nature that anybody can download again, and the certificate that says how unpredictable those observations are, and to whom.
 
-This repository holds the code of the paper *Certifying the unpredictable component of geophysical observations as public randomness* (Á. G. Muñoz, 2026): the program that makes the pulses, two independent programs that check them, and the analysis behind the certificate. The Sibila® Beacon is developed by [Alisios Corporation](https://alisioscorporation.com).
+This repository holds the code of the paper *Min-entropy certificates for public randomness using geophysical observations* (Á. G. Muñoz): the program that makes the pulses, two independent programs that check them, and the analysis behind the certificate. The Sibila® Beacon is developed by [Alisios Corporation](https://alisioscorporation.com).
 
 ## Status
 
-Version Open v1 has been in private trial since 20:00 UTC on 29 December 2026. The pulses of the trial carry the label `SIBILA-BEACON-OPEN-V1-SHADOW`. The public chain will start from its own first pulse, with its own label and key. Until then, please do not use the pulses of the trial for draws. One of them is in `example/`, so that the checks can be tried.
+Version Open v1 is public at https://beacon.alisioscorporation.com, with a pulse every hour since the window of 08:00 UTC on 2 January 2027. Every pulse of the public series carries the label `SIBILA-BEACON-OPEN-V1`. A private trial ran before it from 29 December 2026, with the label `SIBILA-BEACON-OPEN-V1-SHADOW` and another key. Please do not use the pulses of the trial for draws. One of them is in `example/`, so that the checks can be tried without the site.
 
 ## Method
 
@@ -19,11 +19,12 @@ Only the position of the lightning flashes is credited with entropy. In the quie
 Python 3.9 or later is enough. With OpenSSL the outside time stamps are checked too, and with a C compiler the whole slow computation can be repeated.
 
 ```
+python3 scripts/beacon_check_open.py 20270102T0800Z
 python3 scripts/beacon_check_open.py 20261230T1500Z --folder example
 python3 scripts/beacon_check_open.py 20261230T1500Z --folder example --full
 ```
 
-The first command repeats 4 of the 1,024 parts of the slow computation, chosen at random. The second repeats them all, which takes several minutes on all cores. The GOES-19 files are downloaded again from the public archives. The Meteosat files may not be redistributed, so the record has only their names and SHA3-512 hashes. With a free EUMETSAT account they can be listed and hashed again:
+The first command checks a pulse of the public series and the second the example, and both repeat 4 of the 1,024 parts of the slow computation, chosen at random. The third repeats them all, which takes several minutes on all cores. The GOES-19 files are downloaded again from the public archives. The Meteosat files may not be redistributed, so the record has only their names and SHA3-512 hashes. With a free EUMETSAT account they can be listed and hashed again:
 
 ```
 pip install eumdac
@@ -42,7 +43,7 @@ python3 scripts/beacon_recheck.py example 20261230T1500Z
 
 | File | Purpose |
 |---|---|
-| `recipe.json` | the rules of a pulse; their hash is in every notice |
+| `recipe.json` | the rules of the public series, with its label and first value; their hash is in every notice |
 | `certificate.json` | certified values in four seasons of 2026 |
 | `example/` | one pulse of the trial with its notice, time stamps, inputs, checkpoints and public key |
 | `scripts/beacon_open.py`, `beacon_open_li.py`, `beacon_slowhash.c` | make the notices and pulses |
@@ -71,7 +72,7 @@ python3 scripts/beacon_pilot_followup.py
 python3 scripts/beacon_certificate.py
 ```
 
-Two parts are not included. The operational lightning forecast used by attacker A4 is not distributed, and without it that attacker is left out. The information-transfer tests of Appendix C use the package sibila-cpr-linear and are available from the author on reasonable request.
+Two parts are not included. The code of Appendix C and example real-time lightning forecasts of attacker A4 are available from the author on reasonable request. Without the forecasts that attacker is left out.
 
 ## Making pulses
 
@@ -90,7 +91,7 @@ GOES-19 GLM Level 2 data are produced by NOAA. Meteosat Lightning Imager data ar
 
 ## Citation
 
-> Muñoz, Á. G. (2026). Certifying the unpredictable component of geophysical observations as public randomness. Preprint.
+> Muñoz, Á. G. (2027). Min-entropy certificates for public randomness using geophysical observations. Preprint.
 
 ## Use of the random values
 
